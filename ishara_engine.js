@@ -17,6 +17,7 @@ const CLIP_FRAMES = 8, RECORD_MS = 2400, CAPTURE_FPS = 15;
 let poseLM = null, handLM = null, session = null, labels = [], inputName = "";
 let video = null, stream = null, loop = 0, latest = null, lastError = "", ready = false;
 let capTimer = 0, capturing = false, captured = [];
+let recent = [];
 const SMOKE = /(^|[?&])auto=[12]/.test(location.search);
 function mark(t) { if (SMOKE) { try { document.title = t; } catch (_) {} } }
 
@@ -194,6 +195,8 @@ function tick() {
   try {
     const f = grab();
     if (f) latest = f;
+    // Rolling window for live recognition: the last ~2.5 s of frames at camera rate.
+    if (f) { recent.push(f); if (recent.length > 40) recent.shift(); }
     if (capturing && f) captured.push(f);
   } catch (e) {
     lastError = (e && (e.stack ? String(e.stack) : String(e.message || e))) || "unknown"; mark("ERR " + lastError);
@@ -343,6 +346,36 @@ export const isharaEngine = {
       });
     } catch (e) {
       return JSON.stringify({ ok: false, error: String((e && (e.stack || e.message)) || e) });
+    }
+  },
+
+  // S8 live recognition: the last CLIP_FRAMES frames of the rolling window, classified the same
+  // way a recording is. Nothing is stored; the caller decides whether to keep the result.
+  async live(topK) {
+    try {
+      if (recent.length < CLIP_FRAMES) {
+        return JSON.stringify({ ok: false, error: "waiting for frames", have: recent.length });
+      }
+      const t0 = performance.now();
+      const picked = [];
+      for (let i = 0; i < CLIP_FRAMES; i++) {
+        picked.push(recent[Math.round(i * (recent.length - 1) / (CLIP_FRAMES - 1))]);
+      }
+      const ort = window.ort;
+      const data = toModel(picked);
+      const tensor = new ort.Tensor("float32", data, [1, CLIP_FRAMES, MODEL_DIM]);
+      const feeds = {}; feeds[inputName] = tensor;
+      const out = await session.run(feeds);
+      const logits = Array.from(out[session.outputNames[0]].data);
+      const top = softmaxTop(logits, topK || 3);
+      const confidence = top.length ? top[0].confidence : 0;
+      return JSON.stringify({
+        ok: true, top, confidence, abstain: confidence < 0.35,
+        frames: recent.length, ms: Math.round(performance.now() - t0),
+      });
+    } catch (e) {
+      lastError = (e && (e.stack ? String(e.stack) : String(e.message || e))) || "unknown";
+      return JSON.stringify({ ok: false, error: lastError });
     }
   },
 
