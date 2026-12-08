@@ -9,6 +9,8 @@
 // Only strings cross into Dart, so the app never depends on a JS type shape.
 
 const VISION = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const POSE_TASK = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+const HAND_TASK = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
 const POSE_DIM = 132, HAND_DIM = 63, FEAT_DIM = 258, HANDSHAPE_DIM = 46, MODEL_DIM = 306;
 const CLIP_FRAMES = 8, RECORD_MS = 2400, CAPTURE_FPS = 15;
 
@@ -130,6 +132,26 @@ function softmaxTop(logits, k) {
   return top;
 }
 
+async function ensureLandmarkers() {
+  if (poseLM) return;
+  const vision = await import(VISION);
+  const files = await vision.FilesetResolver.forVisionTasks(VISION + "/wasm");
+  poseLM = await vision.PoseLandmarker.createFromOptions(files, {
+    baseOptions: {
+      modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+      delegate: "CPU",
+    },
+    runningMode: "VIDEO", numPoses: 1,
+  });
+  handLM = await vision.HandLandmarker.createFromOptions(files, {
+    baseOptions: {
+      modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+      delegate: "CPU",
+    },
+    runningMode: "VIDEO", numHands: 2,
+  });
+}
+
 function grab() {
   if (!video || video.readyState < 2) return null;
   const ts = performance.now();
@@ -168,24 +190,7 @@ export const isharaEngine = {
   async start(hostId) {
     try {
       lastError = "";
-      if (!poseLM) {
-        const vision = await import(VISION);
-        const files = await vision.FilesetResolver.forVisionTasks(VISION + "/wasm");
-        poseLM = await vision.PoseLandmarker.createFromOptions(files, {
-          baseOptions: {
-            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-            delegate: "CPU",
-          },
-          runningMode: "VIDEO", numPoses: 1,
-        });
-        handLM = await vision.HandLandmarker.createFromOptions(files, {
-          baseOptions: {
-            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-            delegate: "CPU",
-          },
-          runningMode: "VIDEO", numHands: 2,
-        });
-      }
+      await ensureLandmarkers();
       if (!session) {
         const ort = window.ort;
         if (!ort) throw new Error("onnxruntime-web did not load");
@@ -259,6 +264,61 @@ export const isharaEngine = {
     } catch (e) {
       lastError = (e && (e.stack ? String(e.stack) : String(e.message || e))) || "unknown"; mark("ERR " + lastError);
       return JSON.stringify({ ok: false, error: lastError });
+    }
+  },
+
+  // Smoke-only: run the same two landmarkers over still images and return the raw 258
+  // numbers per frame, so the browser path can be compared with ml/extract_landmarks.py on
+  // identical pixels. Unreachable without ?auto= in the URL.
+  async compareFrames(urls) {
+    if (!SMOKE) return JSON.stringify({ ok: false, error: "smoke only" });
+    try {
+      await ensureLandmarkers();
+      const vision = await import(VISION);
+      const files = await vision.FilesetResolver.forVisionTasks(VISION + "/wasm");
+      const poseImg = await vision.PoseLandmarker.createFromOptions(files, {
+        baseOptions: { modelAssetPath: POSE_TASK, delegate: "CPU" }, runningMode: "IMAGE", numPoses: 1,
+      });
+      const handImg = await vision.HandLandmarker.createFromOptions(files, {
+        baseOptions: { modelAssetPath: HAND_TASK, delegate: "CPU" }, runningMode: "IMAGE", numHands: 2,
+      });
+      const vid = [], img = [], tVid = [], tImg = [];
+      const collect = (pose, hands) => {
+        const posePts = pose && pose.landmarks && pose.landmarks.length
+          ? pose.landmarks[0].map((p) => [p.x, p.y, p.z, p.visibility ?? 1]) : null;
+        const handList = [];
+        const handed = (hands && (hands.handednesses || hands.handedness)) || [];
+        if (hands && hands.landmarks) {
+          hands.landmarks.forEach((lm, k) => {
+            const label = handed[k] && handed[k][0] ? handed[k][0].categoryName : "";
+            handList.push({ pts: lm.map((p) => [p.x, p.y, p.z]), label });
+          });
+        }
+        return Array.from(baseFeatures(posePts, handList));
+      };
+      for (let i = 0; i < urls.length; i++) {
+        const im = new Image();
+        im.src = urls[i];
+        await im.decode();
+        const c = document.createElement("canvas");
+        c.width = im.naturalWidth; c.height = im.naturalHeight;
+        c.getContext("2d").drawImage(im, 0, 0);
+        let t0 = performance.now();
+        const pv = poseLM.detectForVideo(c, i * 33), hv = handLM.detectForVideo(c, i * 33);
+        tVid.push(performance.now() - t0);
+        vid.push(collect(pv, hv));
+        t0 = performance.now();
+        const pi = poseImg.detect(c), hi = handImg.detect(c);
+        tImg.push(performance.now() - t0);
+        img.push(collect(pi, hi));
+      }
+      const avg = (a) => +(a.reduce((x, y) => x + y, 0) / Math.max(1, a.length)).toFixed(2);
+      return JSON.stringify({
+        ok: true, n: vid.length, ms_video: avg(tVid), ms_image: avg(tImg),
+        frames_video: vid, frames_image: img,
+      });
+    } catch (e) {
+      return JSON.stringify({ ok: false, error: String((e && (e.stack || e.message)) || e) });
     }
   },
 
