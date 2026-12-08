@@ -152,6 +152,25 @@ async function ensureLandmarkers() {
   });
 }
 
+// Load everything the camera path needs before the camera opens, so a first run can show real
+// work instead of a stalled screen. Idempotent: start() reuses whatever is already loaded.
+async function prepareAll() {
+  if (prepareAll._done) return { ok: true, labels: labels.length, input: inputName };
+  await ensureLandmarkers();
+  if (!session) {
+    const ort = window.ort;
+    if (!ort) throw new Error("onnxruntime-web did not load");
+    ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/";
+    session = await ort.InferenceSession.create("models/sign_gru.onnx", { executionProviders: ["wasm"] });
+    inputName = session.inputNames[0];
+    const res = await fetch("models/karsl502_labels.json");
+    const j = await res.json();
+    labels = j.AR_WORDS || [];
+  }
+  prepareAll._done = true;
+  return { ok: true, labels: labels.length, input: inputName };
+}
+
 function grab() {
   if (!video || video.readyState < 2) return null;
   const ts = performance.now();
@@ -187,20 +206,25 @@ export const isharaEngine = {
     return JSON.stringify({ ready, error: lastError, hasVideo: !!video, labels: labels.length });
   },
 
+  // Used by the download screen: does the real loading, reports nothing it did not do.
+  async prepare() {
+    try {
+      lastError = "";
+      const r = await prepareAll();
+      mark("PREPARED labels=" + r.labels);
+      return JSON.stringify({ ok: true, labels: r.labels, input: r.input });
+    } catch (e) {
+      lastError = (e && (e.stack ? String(e.stack) : String(e.message || e))) || "unknown";
+      mark("ERR " + lastError);
+      return JSON.stringify({ ok: false, error: lastError });
+    }
+  },
+
   async start(hostId) {
     try {
       lastError = "";
-      await ensureLandmarkers();
-      if (!session) {
-        const ort = window.ort;
-        if (!ort) throw new Error("onnxruntime-web did not load");
-        ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/";
-        session = await ort.InferenceSession.create("models/sign_gru.onnx", { executionProviders: ["wasm"] });
-        inputName = session.inputNames[0];
-        const res = await fetch("models/karsl502_labels.json");
-        const j = await res.json();
-        labels = j.AR_WORDS || [];
-      }
+      const prep = await prepareAll();
+      if (!prep.ok) throw new Error(prep.error || 'model did not load');
       let host = document.getElementById(hostId);
       for (let i = 0; i < 40 && !host; i++) {
         await new Promise((r) => setTimeout(r, 50));
