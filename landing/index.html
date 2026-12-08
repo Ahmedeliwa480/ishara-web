@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إشارة — ترجمة لغة الإشارة المصرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --p:#4B2BD3; --p2:#7A55F5; --ink:#1B1346; --mut:#6F689A; --bg:#EEE8FF; --ln:#E2D9FF;
+    --ok:#D8F5E6; --okc:#1E9E62; --warn:#FFF3D6; --warnc:#8A5A00; --white:#fff;
+    --card:#FFFFFFE6; --blue:#3B82F6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:Cairo,'Segoe UI',Tahoma,sans-serif;
+    color:var(--ink);
+    background:radial-gradient(circle at 85% 0,#fff 0,transparent 45%),linear-gradient(170deg,#F4F0FF,#E3DAFF);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:36px}
+  .mark{width:40px;height:40px;border-radius:16px;background:linear-gradient(135deg,#EFE7FF,#DFE3FF);display:grid;place-items:center;color:var(--p);font-weight:800;font-size:19px}
+  .brand{font-weight:800;font-size:17px}
+  .brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+  h1{font-size:34px;line-height:1.35;margin:0 0 14px;font-weight:800}
+  h1 em{font-style:normal;background:linear-gradient(100deg,var(--p2),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:15px;line-height:1.9;color:var(--mut);margin:0 0 24px;max-width:620px}
+  .btn{display:inline-block;text-decoration:none;text-align:center;font-weight:800;font-size:15px;color:#fff;
+    background:linear-gradient(100deg,var(--p2),var(--p));border-radius:99px;padding:15px 26px;
+    box-shadow:0 10px 20px #4b2bd340}
+  .btn.ghost{background:#fff;color:var(--p);box-shadow:0 4px 12px #4b2bd31a}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .grid{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:28px}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border-radius:24px;padding:15px;box-shadow:0 8px 22px #4b2bd31a;display:flex;gap:12px;align-items:flex-start}
+  .card .ic{width:40px;height:40px;border-radius:16px;background:linear-gradient(135deg,#EFE7FF,#DFE3FF);display:grid;place-items:center;font-size:19px;flex:none}
+  .card b{display:block;font-size:15px;margin-bottom:3px}
+  .card small{color:var(--mut);font-size:11px;line-height:1.6}
+  h2{font-size:21px;margin:0 0 10px;font-weight:800}
+  p{font-size:13.5px;line-height:1.7;color:var(--mut);margin:0 0 12px}
+  .honest{background:var(--warn);color:var(--warnc);border-radius:16px;padding:14px 16px;font-size:12px;line-height:1.7;margin:0 0 26px}
+  .honest b{display:block;margin-bottom:4px;font-size:13px}
+  .ok{background:var(--ok);color:var(--okc);border-radius:16px;padding:14px 16px;font-size:12px;line-height:1.7;margin:0 0 26px}
+  .ok b{display:block;margin-bottom:4px;font-size:13px}
+  footer{border-top:1px solid var(--ln);margin-top:36px;padding-top:18px;font-size:11px;color:var(--mut);line-height:1.8}
+  footer a{color:var(--p);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark">إ</div>
+    <div class="brand">إشارة<small>لغة الإشارة المصرية</small></div>
+  </header>
+
+  <h1>إشارة يفهم <em>الإشارة</em> ويحوّلها إلى كلام، ويحوّل الكلام إلى إشارة.</h1>
+  <p class="lead">
+    تطبيق واحد يعمل في الاتجاهين: كاميرا تقرأ إشارة اليد وتكتبها نصًا، وكتابة تُعرض إشارة مسجّلة.
+    التعرّف يعمل على الجهاز نفسه، ولا يُرسل الفيديو إلى أي خادم.
+  </p>
+
+  <div class="row">
+    <a class="btn" href="../">افتح التطبيق</a>
+    <a class="btn ghost" href="#truth">ما الذي يعمل فعلًا؟</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#4B2BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10.5 22 7v10l-7-3.5z"/></svg></div>
+      <div>
+        <b>إشارة ← نص</b>
+        <small>الكاميرا تقرأ الإشارة، والنموذج يعمل داخل المتصفح على جهازك. لا فيديو ولا صور تُرسل إلى أي مكان.</small>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#4B2BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></div>
+      <div>
+        <b>نص ← إشارة</b>
+        <small>تكتب كلمة، يبحث التطبيق عنها في ٥٠٢ كلمة لها إشارة مسجّلة، ويعرض التسجيل إن وُجد.</small>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#4B2BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20"/><path d="M8.5 3.5h7A2.5 2.5 0 0 1 18 6v12"/><path d="M6 18V6a2.5 2.5 0 0 1 2.5-2.5"/></svg></div>
+      <div>
+        <b>يعمل دون اتصال</b>
+        <small>بعد تنزيل النموذج مرة واحدة، يعمل التعرّف دون إنترنت. السجل والمفضلة محفوظان على جهازك.</small>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#4B2BD3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <div>
+        <b>لا حساب ولا تتبّع</b>
+        <small>لا تسجيل دخول، ولا تحليلات، ولا إعلانات. ما تحفظه يبقى على جهازك ويمكنك حذفه في أي وقت.</small>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="truth">ما الذي يعمل فعلًا الآن</h2>
+  <p>
+    هذا إصدار أول، وأفضّل أن تعرف حدوده قبل أن تجرّبه بدل أن تكتشفها بنفسك.
+  </p>
+
+  <div class="honest">
+    <b>دقة التعرّف: ٤٩٪ في أفضل حالة على شخص لم يرَ النموذج إشاراته من قبل</b>
+    هذا رقم صادق لا رقم تسويقي، ومعناه تحديدًا: من كل عشر إشارات يؤدّيها شخص جديد على النموذج،
+    يصيب التعرّف في نحو خمس. لذلك لا يعرض التطبيق تخمينه كجواب مؤكد: عندما لا يكون واثقًا يقول
+    «لست متأكدًا» ويعرض أفضل ثلاثة احتمالات. الرقم على من أدّى الإشارات التي تدرّب عليها النموذج أعلى،
+    لكن ذلك لا يعني شيئًا عن شخص جديد، ولهذا لا نذكره كوعد.
+  </div>
+
+  <div class="ok">
+    <b>ما يعمل اليوم فعلًا</b>
+    قراءة إشارة واحدة من الكاميرا، والتعرّف المباشر، والنتيجة مع نسبة الثقة، والسجل، والمفضلة،
+    والبحث في المفردات وعرض تسجيل الإشارة. كل هذا يعمل الآن على الجهاز.
+  </div>
+
+  <p>
+    ما لا يعمل بعد: النطق الصوتي (لا يوجد محرك تحويل نص إلى كلام على الجهاز)، والإدخال الصوتي
+    (لا يوجد تعرّف على الكلام)، والمحادثة المستمرة (لا يوجد نموذج يحدد نهاية الجملة)، والأفاتار
+    لا يؤدّي الإشارة، بل هي تسجيلات حقيقية. والشاشات التي لم تُبنَ بعد تقول ذلك على نفسها داخل التطبيق
+    بدل أن تتظاهر بأنها تعمل.
+  </p>
+
+  <div class="row" style="margin-top:22px">
+    <a class="btn" href="../">جرّبه الآن</a>
+  </div>
+
+  <footer>
+    إشارة · نسخة أولى · التعرّف يعمل على الجهاز عبر المتصفح.<br>
+    الشاشة تحتاج كاميرا وإذنًا من المتصفح. لا يُخزَّن أي فيديو.
+    <br><a href="https://github.com/Ahmedeliwa480/signbridge-ai">كود المحرّك والنموذج على GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>
