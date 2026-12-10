@@ -4,4 +4,4 @@
 :HL["/ishara-web/next/nx/static/media/Cairo_800-s.p.0k6b44fix_-hk.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/ishara-web/next/nx/static/chunks/06f5g0j57lgbw.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"bWuz_bRQQULOLop6on7VJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"kbwdLDrNx8DURGlE4-Lpy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

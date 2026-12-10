@@ -192,7 +192,9 @@ function loop() {
       const elapsed = performance.now() - current.startedAt;
       $("status").textContent =
         `recording ${(elapsed / 1000).toFixed(1)}s, hands ${handsSeen}`;
-      if (elapsed > CAPTURE_MS) finishClip();
+      // A slow phone can deliver far fewer than CLIP_FRAMES in CAPTURE_MS, which used to throw
+      // away a perfectly good sign. Keep capturing until we have the frames, with a hard cap.
+      if ((elapsed > CAPTURE_MS && current.frames.length >= CLIP_FRAMES) || elapsed > CAPTURE_MS * 3) finishClip();
     } else {
       $("status").textContent = poseLm
         ? `ready, hands ${handsSeen}` : "no pose: step back until your shoulders are visible";
