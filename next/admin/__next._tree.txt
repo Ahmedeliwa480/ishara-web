@@ -2,7 +2,7 @@
 :HL["/ishara-web/next/nx/static/media/Cairo_500-s.p.02pxgxxvf4y64.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/ishara-web/next/nx/static/media/Cairo_700-s.p.0b4tw0_4-gr44.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/ishara-web/next/nx/static/media/Cairo_800-s.p.0k6b44fix_-hk.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
-:HL["/ishara-web/next/nx/static/chunks/0sm0llvb76p5q.css","style"]
+:HL["/ishara-web/next/nx/static/chunks/1zwsdgcnale_c.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"admin","h":96,"c":"$Q2"}]]
-0:{"b":"icAjyMfDUEYFb0MSg4U5Z","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"UIz2yt8WGJxOtxcsM73Ib","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
