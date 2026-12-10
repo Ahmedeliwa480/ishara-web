@@ -5,4 +5,4 @@
 :HL["/ishara-web/next/nx/static/chunks/1_ob45-b3lzy9.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"register","h":96,"c":"$Q2"}]]
-0:{"b":"cuubuipqYmyDr0XP-Til6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"a7VpS-6DJ0hXT37MUHhOj","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
