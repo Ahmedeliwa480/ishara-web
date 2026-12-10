@@ -190,14 +190,18 @@ function loop() {
     if (current) {
       current.frames.push(feat);
       const elapsed = performance.now() - current.startedAt;
+      const handWord = handsSeen ? "a hand is visible" : "no hand visible";
       $("status").textContent =
-        `recording ${(elapsed / 1000).toFixed(1)}s, hands ${handsSeen}`;
+        elapsed > CAPTURE_MS && current.frames.length < CLIP_FRAMES
+          ? `still capturing, this device is slow (${current.frames.length}/${CLIP_FRAMES} frames), ${handWord}`
+          : `recording ${(elapsed / 1000).toFixed(1)}s, ${handWord}`;
       // A slow phone can deliver far fewer than CLIP_FRAMES in CAPTURE_MS, which used to throw
       // away a perfectly good sign. Keep capturing until we have the frames, with a hard cap.
-      if ((elapsed > CAPTURE_MS && current.frames.length >= CLIP_FRAMES) || elapsed > CAPTURE_MS * 3) finishClip();
+      if ((elapsed > CAPTURE_MS && current.frames.length >= CLIP_FRAMES) || elapsed > CAPTURE_MS * 6) finishClip();
     } else {
       $("status").textContent = poseLm
-        ? `ready, hands ${handsSeen}` : "no pose: step back until your shoulders are visible";
+        ? (handsSeen ? "ready, a hand is visible" : "ready, no hand visible")
+        : "no pose: step back until your shoulders are visible";
     }
   }
   requestAnimationFrame(loop);
@@ -334,7 +338,8 @@ if (!$("consent").checked) { log("consent is required before recording or downlo
 let consentAcceptedAt = null;
 $("consent").onchange = () => {
   consentAcceptedAt = $("consent").checked ? new Date().toISOString() : null;
-  log($("consent").checked ? "consent accepted" : "consent withdrawn, recording disabled");
+  if ($("consent").checked) { $("log").textContent = ""; log("consent accepted"); }
+  else log("consent withdrawn, recording disabled");
 };
 
 $("clear").onclick = () => { clips.length = 0; render(); log("cleared"); };
