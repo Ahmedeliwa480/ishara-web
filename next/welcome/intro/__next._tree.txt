@@ -1,4 +1,4 @@
-:HL["/ishara-web/next/nx/static/chunks/1h4b30_tl8jba.css","style"]
+:HL["/ishara-web/next/nx/static/chunks/43ce73u7dtqra.css","style"]
 :HL["/ishara-web/next/nx/static/media/Cairo_500-s.p.02pxgxxvf4y64.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/ishara-web/next/nx/static/media/Cairo_700-s.p.0b4tw0_4-gr44.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/ishara-web/next/nx/static/media/Cairo_800-s.p.0k6b44fix_-hk.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"intro","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"welcome","h":96,"c":"$Q2"}]]
-0:{"b":"JnPcTVCVWHeBvnlZHFdNo","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bc6IICNeKnpMsWbbJXAJC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
