@@ -1,4 +1,4 @@
 :HL["/ishara-web/next/nx/static/chunks/22qai0bzayt5b.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"xfDeudCu3tS0pAqUGbCMj","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"2Jg4q4d4xzew9C0bdIy4y","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
