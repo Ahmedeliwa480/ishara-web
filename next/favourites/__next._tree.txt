@@ -1,8 +1,8 @@
-:HL["/ishara-web/next/nx/static/chunks/0usobp20gc1bo.css","style"]
+:HL["/ishara-web/next/nx/static/chunks/2exy-xp_6dk0o.css","style"]
 :HL["/ishara-web/next/nx/static/media/Cairo_500-s.p.02pxgxxvf4y64.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/ishara-web/next/nx/static/media/Cairo_700-s.p.0b4tw0_4-gr44.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/ishara-web/next/nx/static/media/Cairo_800-s.p.0k6b44fix_-hk.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
-:HL["/ishara-web/next/nx/static/chunks/2tdj9iz0065l8.css","style"]
+:HL["/ishara-web/next/nx/static/chunks/06f5g0j57lgbw.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"favourites","h":96,"c":"$Q2"}]]
-0:{"b":"S_RQl_kZ9_IRgXCKe9_V4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"DsMkhuGgT1hB0cFIK1fya","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
