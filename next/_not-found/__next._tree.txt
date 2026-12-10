@@ -1,4 +1,4 @@
-:HL["/ishara-web/next/nx/static/chunks/0dociqoc69aln.css","style"]
+:HL["/ishara-web/next/nx/static/chunks/22qai0bzayt5b.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"syNxFThRtU2O28WYjfqck","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"cuubuipqYmyDr0XP-Til6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
